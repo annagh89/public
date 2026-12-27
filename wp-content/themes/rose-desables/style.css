@@ -1,0 +1,375 @@
+/*
+Theme Name: Rose DeSables
+Theme URI: 
+Author: Anna Ghlijyan
+Author URI: 
+Description: Thème créé pour la certification
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 5.7
+Version: 
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: rose-desables
+Tags: 
+*/
+
+/* ==========================================================================
+   1. BASE GLOBALE
+   ========================================================================== */
+
+/* Empêche tout défilement horizontal accidentel lié aux effets pleine largeur */
+body {
+    overflow-x: clip;
+}
+
+/* ==========================================================================
+   2. COMPOSANTS TRANSVERSAUX : BOUTONS & LIENS ÉDITORIAUX
+   ========================================================================== */
+
+/* Bouton principal avec fond coup de pinceau (.btn-brushstroke) */
+.wp-block-button.btn-brushstroke .wp-block-button__link {
+    background: transparent url('/wp-content/uploads/2026/12/btn-brushstroke-primary@2x.png') center / 100% 100% no-repeat;
+    color: var(--wp--preset--color--custom-color-3);
+    padding: 16px 36px;
+    border: 0;
+    border-radius: 0;
+    transition: transform 0.25s ease, background-image 0.25s ease;
+}
+
+/* États survol et focus clavier (accessibilité RGAA) */
+.wp-block-button.btn-brushstroke .wp-block-button__link:hover,
+.wp-block-button.btn-brushstroke .wp-block-button__link:focus-visible {
+    background-image: url('/wp-content/uploads/2026/12/Brushstroke-Editable-Color.png');
+    transform: translateY(-1px);
+}
+
+/* Bouton secondaire pastel (.btn-brushstroke-secondary) */
+.wp-block-button.btn-brushstroke-secondary .wp-block-button__link {
+    background: transparent url('/wp-content/uploads/2026/12/Brushstroke-Editable-Color.png') center / 100% 100% no-repeat;
+    color: var(--wp--preset--color--custom-color-3);
+    padding: 16px 36px;
+    border: 0;
+    border-radius: 0;
+    transition: transform 0.25s ease, background-image 0.25s ease;
+}
+
+.wp-block-button.btn-brushstroke-secondary .wp-block-button__link:hover,
+.wp-block-button.btn-brushstroke-secondary .wp-block-button__link:focus-visible {
+    background-image: url('/wp-content/uploads/2026/12/btn-brushstroke-primary@2x.png');
+    transform: translateY(-1px);
+}
+
+/* Lien éditorial souligné d'un trait Ichimonji (.link-ichimonji) */
+.wp-block-button.link-ichimonji .wp-block-button__link {
+    background: transparent url('/wp-content/uploads/2026/12/Sumi-e-Ichimonji-Stroke.png') left bottom / 100% 18px no-repeat;
+    color: var(--wp--preset--color--custom-color-3);
+    padding: 4px 12px 22px 0;
+    border: 0;
+    border-radius: 0;
+    transition: color 0.25s ease, background-image 0.25s ease;
+}
+
+.wp-block-button.link-ichimonji .wp-block-button__link:hover,
+.wp-block-button.link-ichimonji .wp-block-button__link:focus-visible {
+    background-image: url('/wp-content/uploads/2026/12/link-ichimonji-hover.svg');
+    color: var(--wp--preset--color--fuchsia-profond);
+}
+
+/* ==========================================================================
+   3. PAGE ACCUEIL : HERO BANNIÈRE & BRUME KASUMI
+   ========================================================================== */
+
+/* Version mobile : image placée au-dessus du texte sur fond uni lisible */
+@media (max-width: 768px) {
+    .hero-accueil {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 0 !important;
+        min-height: auto !important;
+        background-color: #f4efe9 !important;
+    }
+
+    .hero-accueil .wp-block-cover__image-background {
+        position: relative !important;
+        height: 280px !important;
+        width: 100% !important;
+        object-fit: cover !important;
+        object-position: 80% top !important;
+    }
+
+    .hero-accueil .wp-block-cover__background {
+        display: none !important;
+    }
+
+    .hero-accueil .wp-block-cover__inner-container {
+        padding: 32px 20px !important;
+    }
+}
+
+/* Version ordinateur : effet parallaxe en CSS pur sans JavaScript (balise <img> conservée pour le SEO) */
+@media (min-width: 769px) {
+    .wp-block-cover.hero-accueil {
+        position: relative;
+        min-height: calc(100svh - 80px);
+        clip-path: inset(0);
+        z-index: 0;
+    }
+
+    /* Image fixe cadrée dans la bannière */
+    .wp-block-cover.hero-accueil .wp-block-cover__image-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100svh;
+        object-fit: cover;
+        z-index: 0;
+    }
+
+    /* Voile de couleur suivant l'image pour préserver le contraste du texte */
+    .wp-block-cover.hero-accueil .wp-block-cover__background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100svh;
+        z-index: 1;
+    }
+
+    /* Contenu textuel défilant normalement au-dessus de l'image */
+    .wp-block-cover.hero-accueil .wp-block-cover__inner-container {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Décalage propre sous la barre d'administration WordPress */
+    body.admin-bar .wp-block-cover.hero-accueil .wp-block-cover__image-background,
+    body.admin-bar .wp-block-cover.hero-accueil .wp-block-cover__background {
+        top: 32px;
+        height: calc(100svh - 32px);
+    }
+}
+
+/* Transition brume montante Kasumi en CSS pur (responsive) */
+.wp-block-group.events-cloud {
+    position: relative !important;
+    z-index: 50 !important;
+    overflow: visible !important;
+    background-color: #FCEFF5 !important;
+    margin-top: 0 !important;
+    margin-block-start: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Couche supérieure : 5 nuages radiaux floutés positionnés en pourcentages */
+.wp-block-group.events-cloud::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: -100px !important;
+    height: 150px !important;
+    background:
+        radial-gradient(ellipse 21.5% 48px at 14.6% 60px, rgba(252, 239, 245, 0.36) 0%, rgba(252, 239, 245, 0.36) 55%, rgba(252, 239, 245, 0) 100%),
+        radial-gradient(ellipse 23% 65px at 11.8% 101px, rgba(252, 239, 245, 0.88) 0%, rgba(252, 239, 245, 0.88) 55%, rgba(252, 239, 245, 0) 100%),
+        radial-gradient(ellipse 17.4% 60px at 41% 112px, rgba(252, 239, 245, 0.82) 0%, rgba(252, 239, 245, 0.82) 55%, rgba(252, 239, 245, 0) 100%),
+        radial-gradient(ellipse 18.1% 55px at 70.8% 129px, rgba(252, 239, 245, 0.90) 0%, rgba(252, 239, 245, 0.90) 55%, rgba(252, 239, 245, 0) 100%),
+        radial-gradient(ellipse 15.3% 58px at 95.8% 125px, rgba(252, 239, 245, 0.90) 0%, rgba(252, 239, 245, 0.90) 55%, rgba(252, 239, 245, 0) 100%) !important;
+    filter: blur(18px) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+/* Couche de fusion dégradée supprimant toute ligne de coupure */
+.wp-block-group.events-cloud::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: -58px !important;
+    height: 66px !important;
+    background: linear-gradient(
+        to bottom,
+        rgba(252, 239, 245, 0) 0%,
+        rgba(252, 239, 245, 0.28) 35%,
+        rgba(252, 239, 245, 0.88) 72%,
+        #FCEFF5 84%,
+        #FCEFF5 100%
+    ) !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+}
+
+/* Maintient les contenus nets au-dessus de la brume */
+.wp-block-group.events-cloud > * {
+    position: relative !important;
+    z-index: 3 !important;
+}
+
+/* ==========================================================================
+   4. PAGE ACCUEIL : CARROUSEL DES ÉVÉNEMENTS
+   ========================================================================== */
+
+/* Conteneur parent réservant l'espace des flèches de navigation en haut à droite */
+.wp-block-query:has(.carrousel-evenements) {
+    position: relative;
+    padding-top: 52px;
+}
+
+/* Liste horizontale avec défilement fluide et magnétisme (scroll-snap) */
+.wp-block-query .wp-block-post-template.carrousel-evenements {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.wp-block-query .wp-block-post-template.carrousel-evenements::-webkit-scrollbar {
+    display: none;
+}
+
+/* Largeur des cartes sur ordinateur */
+.wp-block-query .wp-block-post-template.carrousel-evenements > li {
+    flex: 0 0 calc(30% - 30px);
+    scroll-snap-align: start;
+    margin: 0;
+}
+
+/* Alignement homogène des images mises en avant */
+.wp-block-query .wp-block-post-template.carrousel-evenements .wp-block-post-featured-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Boutons fléchés de navigation */
+.carrousel-nav {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: 8px;
+}
+
+.carrousel-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #c9b8b0;
+    background: #ffffff;
+    color: #3a2d28;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.carrousel-btn:hover {
+    background-color: #f5eeea;
+    border-color: #8c6d62;
+}
+
+/* États survolé, actif et focus clavier aux couleurs de la charte (#A81B5E) */
+.wp-block-query:has(.carrousel-evenements) .carrousel-btn:hover,
+.wp-block-query:has(.carrousel-evenements) .carrousel-btn:active,
+.wp-block-query:has(.carrousel-evenements) .carrousel-btn:focus-visible,
+.wp-block-query:has(.carrousel-evenements) .carrousel-btn.is-active {
+    background-color: #f9eef2;
+    border-color: #A81B5E;
+    color: #A81B5E;
+    outline: none;
+}
+
+/* Responsive : 2 cartes sur tablette, 1 carte sur mobile */
+@media (max-width: 1024px) {
+    .wp-block-query .wp-block-post-template.carrousel-evenements > li {
+        flex: 0 0 calc(50% - 10px);
+    }
+}
+
+@media (max-width: 600px) {
+    .wp-block-query .wp-block-post-template.carrousel-evenements > li {
+        flex: 0 0 85%;
+    }
+}
+
+/* ==========================================================================
+   5. PAGE À PROPOS : LIVRE OUVERT (.livre-ouvert)
+   ========================================================================== */
+
+/* Effet double-page en CSS pur sur le bloc natif Colonnes (tranches superposées) */
+.wp-block-columns.livre-ouvert {
+    background-color: #ffffff;
+    gap: 0;
+    border: 1px solid #e2d7dc;
+    border-radius: 2px;
+    box-shadow:
+        -4px 0 0 #ffffff, -5px 0 0 #dfd4d9, -8px 0 0 #faf6f8, -9px 0 0 #d6c9cf,
+         4px 0 0 #ffffff,  5px 0 0 #dfd4d9,  8px 0 0 #faf6f8,  9px 0 0 #d6c9cf,
+         0 3px 0 #ffffff,  0 4px 0 #dfd4d9,  0 7px 0 #faf6f8,  0 8px 0 #d6c9cf;
+}
+
+/* Marges internes fluides des pages */
+.wp-block-columns.livre-ouvert > .wp-block-column {
+    padding: clamp(2rem, 5vw, 4.5rem);
+}
+
+/* Reliure centrale visible uniquement à partir du breakpoint natif WordPress (782px) */
+@media (min-width: 782px) {
+    .wp-block-columns.livre-ouvert > .wp-block-column:first-child {
+        background-image: linear-gradient(to left, rgba(32, 43, 53, 0.11) 0%, rgba(32, 43, 53, 0.03) 6%, transparent 18%);
+        border-right: 1px solid rgba(32, 43, 53, 0.1);
+    }
+
+    .wp-block-columns.livre-ouvert > .wp-block-column:last-child {
+        background-image: linear-gradient(to right, rgba(32, 43, 53, 0.09) 0%, rgba(32, 43, 53, 0.02) 6%, transparent 18%);
+    }
+}
+
+/* ==========================================================================
+   6. PAGE CONTACT : FOND WASHI RESPONSIVE & BOUTON COPIER
+   ========================================================================== */
+
+/* Dégradé mobile-first vertical (180deg) adapté aux colonnes empilées */
+.contact-washi-split {
+    background: linear-gradient(180deg, #f4ede7 0%, #f4ede7 38%, #fdf3f7 52%, #fdf3f7 100%);
+}
+
+/* Passage en dégradé horizontal (90deg) sur ordinateur (breakpoint natif 782px) */
+@media (min-width: 782px) {
+    .contact-washi-split {
+        background: linear-gradient(90deg, #f4ede7 0%, #f4ede7 42%, #fdf3f7 52%, #fdf3f7 100%);
+    }
+}
+
+/* Bouton de copie d'adresse e-mail connecté aux variables de theme.json */
+.btn-copier-mail {
+    background: transparent;
+    border: 1px solid rgba(168, 23, 98, 0.35);
+    color: var(--wp--preset--color--custom-color-2);
+    font-family: var(--wp--preset--font-family--zen-kaku-gothic-new);
+    font-size: 0.875rem;
+    padding: 6px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-copier-mail:hover,
+.btn-copier-mail:focus-visible {
+    background: var(--wp--preset--color--custom-color-2);
+    color: #ffffff;
+}
