@@ -373,3 +373,68 @@ body {
     background: var(--wp--preset--color--custom-color-2);
     color: #ffffff;
 }
+
+/* ==========================================================================
+   7. PAGE À PROPOS : BRANCHES DE SAKURA À LA JONCTION (.apropos-sakura)
+   ========================================================================== */
+
+/* Conteneur relatif en overflow visible pour laisser les branches chevaucher la jonction */
+.wp-block-group.apropos-sakura {
+    position: relative;
+    overflow: visible;
+    z-index: 2;
+}
+
+/* Maintient le texte parfaitement lisible au-dessus des illustrations */
+.wp-block-group.apropos-sakura > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Règles communes aux deux branches transparentes */
+.wp-block-group.apropos-sakura::before,
+.wp-block-group.apropos-sakura::after {
+    content: "";
+    position: absolute;
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Branche gauche sur la jonction (mobile) */
+.wp-block-group.apropos-sakura::before {
+    top: -65px;
+    left: -25px;
+    width: 150px;
+    height: 150px;
+    background-image: url('/wp-content/uploads/2026/12/sakura-gaush.webp');
+    background-position: left top;
+}
+
+/* Branche droite sur la jonction (mobile) */
+.wp-block-group.apropos-sakura::after {
+    top: -55px;
+    right: -25px;
+    width: 140px;
+    height: 165px;
+    background-image: url('/wp-content/uploads/2026/12/sakura-droit.webp');
+    background-position: right top;
+}
+
+/* Version ordinateur : branches agrandies et collées aux bords de l'écran */
+@media (min-width: 782px) {
+    .wp-block-group.apropos-sakura::before {
+        top: -165px;
+        left: -60px;
+        width: 480px;
+        height: 450px;
+    }
+
+    .wp-block-group.apropos-sakura::after {
+        top: -145px;
+        right: -30px;
+        width: 440px;
+        height: 490px;
+    }
+}
