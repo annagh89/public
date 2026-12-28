@@ -639,7 +639,7 @@ body {
 
     /* Léger décalage vertical de la colonne droite */
     .wp-block-query.haikus-catalogue .wp-block-post:nth-of-type(even) {
-        padding-top: 18px;
+        
     }
 
     /* Vague aquarelle étendue d'un bord à l'autre de l'écran (100vw) derrière les rangées impaires (1, 3, 5...) */
