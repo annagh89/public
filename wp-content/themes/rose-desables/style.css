@@ -438,3 +438,240 @@ body {
         height: 490px;
     }
 }
+/* ==========================================================================
+   8. PAGE À PROPOS : INDEX DES PUBLICATIONS (.publications-index)
+   ========================================================================== */
+
+/* Supprime les puces visuelles tout en conservant la sémantique HTML <ul>/<li> */
+.publications-index ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 12px 0 0 0;
+}
+
+/* Espacement, filet éditorial et police Cormorant Garamond (couleurs gérées dans WordPress) */
+.publications-index li {
+    padding: 12px 0;
+    border-bottom: 1px solid #e6dad2;
+    font-family: var(--wp--preset--font-family--cormorant-garamond-light);
+    
+    
+}
+
+.publications-index li:last-child {
+    border-bottom: none;
+}
+
+/* ==========================================================================
+   9. PAGES CRÉATIONS : CATALOGUE DES PIÈCES (.catalogue-pieces)
+   ========================================================================== */
+
+/* Conteneur image en overflow hidden pour contenir le zoom sans débordement */
+.catalogue-pieces .wp-block-post-featured-image {
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+}
+
+/* Animation de zoom fluide (courbe éditoriale identique à Figma) */
+.catalogue-pieces .wp-block-post-featured-image img {
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.catalogue-pieces .wp-block-post:hover .wp-block-post-featured-image img {
+    transform: scale(1.06);
+}
+
+/* Sceau circulaire Rose DeSables apparaissant au survol (pseudo-élément décoratif RGAA) */
+.catalogue-pieces .wp-block-post-featured-image::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94) url('/wp-content/uploads/2026/12/logo-rose-desables-1.svg') center / 74% no-repeat;
+    border: 1px solid rgba(168, 23, 98, 0.25);
+    box-shadow: 0 2px 8px rgba(168, 23, 98, 0.18);
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.catalogue-pieces .wp-block-post:hover .wp-block-post-featured-image::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Changement de couleur du titre vers le Fuchsia Rose (#a81762) au survol */
+.catalogue-pieces .wp-block-post-title {
+    transition: color 0.3s ease;
+}
+
+.catalogue-pieces .wp-block-post:hover .wp-block-post-title {
+    color: var(--wp--preset--color--custom-color-2) !important;
+}
+
+/* Espacement propre de la pagination sous la grille */
+.catalogue-pieces .wp-block-query-pagination {
+    margin-top: 48px;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* ==========================================================================
+   10. PAGE MES HAÏKUS : HERO & ILLUSTRATION AU BORD DROIT (.hero-haikus)
+   ========================================================================== */
+
+.wp-block-group.hero-haikus {
+    position: relative;
+    overflow: hidden;
+    min-height: 40rem;
+    padding-top: 10rem;
+    padding-bottom: 5rem;
+}
+
+/* Maintient les textes au-dessus de l'illustration (avec ou sans conteneur interne) */
+.wp-block-group.hero-haikus > :not(.hero-haikus-branch) {
+    position: relative;
+    z-index: 2;
+}
+
+.wp-block-group.hero-haikus > .hero-haikus-content > * {
+    max-width: 520px;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+/* Branche fleurie agrandie et collée tout à droite de l'écran */
+.wp-block-group.hero-haikus .wp-block-image.hero-haikus-branch {
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 65%;
+    max-width: 980px;
+    margin: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.wp-block-group.hero-haikus .wp-block-image.hero-haikus-branch img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Responsive mobile & tablette (<= 781px) */
+@media (max-width: 781px) {
+    .wp-block-group.hero-haikus {
+        min-height: auto;
+        padding-top: 3rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .wp-block-group.hero-haikus > .hero-haikus-content > * {
+        max-width: 100%;
+    }
+
+    .wp-block-group.hero-haikus .wp-block-image.hero-haikus-branch {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 90%;
+        margin-top: 1.5rem;
+        margin-left: auto;
+    }
+}
+/* ==========================================================================
+   11. PAGE MES HAÏKUS : GRILLE EN 2 COLONNES & VAGUES AQUARELLE (.haikus-catalogue)
+   ========================================================================== */
+
+/* Empêche le défilement horizontal tout en laissant les vagues déborder du conteneur 1280px */
+.wp-block-group.has-blanc-pur-background-color {
+    overflow-x: clip;
+}
+
+/* Le conteneur suit exactement l'alignement Grande largeur (1280px) du H2 et du Header */
+.wp-block-query.haikus-catalogue {
+    container-type: inline-size;
+    padding-top: 12px;
+}
+
+.wp-block-query.haikus-catalogue .wp-block-post-template {
+    padding: 72px 0;
+    column-gap: 64px;
+    row-gap: 84px;
+}
+
+.wp-block-query.haikus-catalogue .wp-block-post {
+    position: relative;
+    z-index: 1;
+}
+
+/* Aligne parfaitement le haïku et sa source sur la même ligne verticale gauche */
+.wp-block-query.haikus-catalogue .wp-block-post-content,
+.wp-block-query.haikus-catalogue .wp-block-post-content > p {
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.wp-block-query.haikus-catalogue .wp-block-post > p {
+    margin-top: 12px;
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+@media (min-width: 782px) {
+    /* Répartit les 2 colonnes de façon équilibrée dans le conteneur 1280px */
+    .wp-block-query.haikus-catalogue .wp-block-post-template.is-layout-grid {
+        grid-template-columns: repeat(2, minmax(0, 360px));
+        justify-content: space-between;
+    }
+
+    /* Léger décalage vertical de la colonne droite */
+    .wp-block-query.haikus-catalogue .wp-block-post:nth-of-type(even) {
+        padding-top: 18px;
+    }
+
+    /* Vague aquarelle étendue d'un bord à l'autre de l'écran (100vw) derrière les rangées impaires (1, 3, 5...) */
+    .wp-block-query.haikus-catalogue .wp-block-post:nth-of-type(4n+1)::before {
+        content: "";
+        position: absolute;
+        top: -68px;
+        bottom: -68px;
+        left: calc((100cqw - 100vw) / 2);
+        width: 100vw;
+        background: url('/wp-content/uploads/2026/12/Vague-Aquarelle-.webp') center / 112% 100% no-repeat;
+        pointer-events: none;
+        z-index: -1;
+    }
+}
+
+/* Version mobile (1 colonne) : vague derrière chaque haïku impair */
+@media (max-width: 781px) {
+    .wp-block-query.haikus-catalogue .wp-block-post-template {
+        padding: 48px 0;
+        row-gap: 64px;
+    }
+
+    .wp-block-query.haikus-catalogue .wp-block-post:nth-of-type(odd)::before {
+        content: "";
+        position: absolute;
+        top: -48px;
+        bottom: -48px;
+        left: calc((100cqw - 100vw) / 2);
+        width: 100vw;
+        background: url('/wp-content/uploads/2026/12/Vague-Aquarelle-.webp') center / 112% 100% no-repeat;
+        pointer-events: none;
+        z-index: -1;
+    }
+}

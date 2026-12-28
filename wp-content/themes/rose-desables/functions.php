@@ -108,3 +108,13 @@ nextBtn.addEventListener('click', () => {
     </script>
     <?php
 } );
+/* Connecte nativement le champ ACF « Source de publication » à l'API Block Bindings de WordPress */
+add_action( 'init', function () {
+    add_post_type_support( 'haiku', 'custom-fields' );
+    register_post_meta( 'haiku', 'source_de_publication', array(
+        'show_in_rest' => true,
+        'single'       => true,
+        'type'         => 'string',
+        'label'        => 'Source de publication',
+    ) );
+} );

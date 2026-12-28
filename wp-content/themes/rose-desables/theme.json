@@ -1,5 +1,5 @@
 {
-	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
 	"version": 3,
 	"settings": {
 		"appearanceTools": true,
@@ -111,7 +111,7 @@
 							"fontStyle": "normal",
 							"fontWeight": "300",
 							"src": [
-								"file:./assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-300-normal.woff2"
+								"file:./assets/fonts/zen-kaku-gothic-new-light/zen-kaku-gothic-new-light-300-normal.woff2"
 							]
 						},
 						{
@@ -120,14 +120,6 @@
 							"fontWeight": "400",
 							"src": [
 								"file:./assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-400-normal.woff2"
-							]
-						},
-						{
-							"fontFamily": "\"Zen Kaku Gothic New\"",
-							"fontStyle": "normal",
-							"fontWeight": "500",
-							"src": [
-								"file:./assets/fonts/zen-kaku-gothic-new/zen-kaku-gothic-new-500-normal.woff2"
 							]
 						},
 						{
@@ -142,6 +134,21 @@
 					"fontFamily": "\"Zen Kaku Gothic New\", sans-serif",
 					"name": "Zen Kaku Gothic New",
 					"slug": "zen-kaku-gothic-new"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "\"Zen Kaku Gothic New Light\"",
+							"fontStyle": "normal",
+							"fontWeight": "300 400",
+							"src": [
+								"file:./assets/fonts/zen-kaku-gothic-new-light/zen-kaku-gothic-new-light-300-normal.woff2"
+							]
+						}
+					],
+					"fontFamily": "\"Zen Kaku Gothic New Light\", sans-serif",
+					"name": "Zen Kaku Gothic New Light",
+					"slug": "zen-kaku-gothic-new-light"
 				},
 				{
 					"fontFace": [
@@ -232,82 +239,58 @@
 			],
 			"fontSizes": [
 				{
-					"fluid": {
-						"max": "0.8125rem",
-						"min": "0.75rem"
-					},
+					"slug": "xs",
 					"name": "Micro & Footer (12–13px)",
 					"size": "0.8125rem",
-					"slug": "xs"
+					"fluid": { "min": "0.75rem", "max": "0.8125rem" }
 				},
 				{
-					"fluid": false,
+					"slug": "sm",
 					"name": "Menu & Légende (14px)",
 					"size": "0.875rem",
-					"slug": "sm"
+					"fluid": false
 				},
 				{
-					"fluid": {
-						"max": "1.0625rem",
-						"min": "1rem"
-					},
+					"slug": "base",
 					"name": "Corps de texte (16–17px)",
 					"size": "1.0625rem",
-					"slug": "base"
+					"fluid": { "min": "1rem", "max": "1.0625rem" }
 				},
 				{
-					"fluid": {
-						"max": "1.25rem",
-						"min": "1.125rem"
-					},
+					"slug": "md",
 					"name": "Lead / Intro (18–20px)",
 					"size": "1.25rem",
-					"slug": "md"
+					"fluid": { "min": "1.125rem", "max": "1.25rem" }
 				},
 				{
-					"fluid": {
-						"max": "1.5rem",
-						"min": "1.25rem"
-					},
+					"slug": "lg",
 					"name": "H4 · Carte (20–24px)",
 					"size": "1.5rem",
-					"slug": "lg"
+					"fluid": { "min": "1.25rem", "max": "1.5rem" }
 				},
 				{
-					"fluid": {
-						"max": "1.875rem",
-						"min": "1.5rem"
-					},
+					"slug": "xl",
 					"name": "H3 & Haïku (24–30px)",
 					"size": "1.875rem",
-					"slug": "xl"
+					"fluid": { "min": "1.5rem", "max": "1.875rem" }
 				},
 				{
-					"fluid": {
-						"max": "2.625rem",
-						"min": "1.875rem"
-					},
+					"slug": "xxl",
 					"name": "H2 · Section (30–42px)",
 					"size": "2.625rem",
-					"slug": "xxl"
+					"fluid": { "min": "1.875rem", "max": "2.625rem" }
 				},
 				{
-					"fluid": {
-						"max": "3.75rem",
-						"min": "2.25rem"
-					},
+					"slug": "xxxl",
 					"name": "H1 · Titre page (36–60px)",
 					"size": "3.75rem",
-					"slug": "xxxl"
+					"fluid": { "min": "2.25rem", "max": "3.75rem" }
 				},
 				{
-					"fluid": {
-						"max": "8rem",
-						"min": "4rem"
-					},
-					"name": "Display · Graphique (64–128px)",
-					"size": "8rem",
-					"slug": "display"
+					"slug": "display",
+					"name": "Display · Graphique (56–104px)",
+					"size": "6.5rem",
+					"fluid": { "min": "3.5rem", "max": "6.5rem" }
 				}
 			]
 		},
@@ -318,8 +301,45 @@
 			"background": "var(--wp--preset--color--washi-rose)",
 			"text": "var(--wp--preset--color--custom-color-3)"
 		},
-		"css": "/* ==========================================================================\n   1. BOUTON PRINCIPAL (.btn-brushstroke)\n   ========================================================================== */\n.wp-block-button.btn-brushstroke .wp-block-button__link {\n  background: transparent url('/wp-content/uploads/2026/12/btn-brushstroke-primary@2x.png') center / 100% 100% no-repeat;\n  color: var(--wp--preset--color--custom-color-3);\n  padding: 16px 36px;\n  border: 0;\n  border-radius: 0;\n  transition: transform 0.25s ease, background-image 0.25s ease;\n}\n\n.wp-block-button.btn-brushstroke .wp-block-button__link:hover,\n.wp-block-button.btn-brushstroke .wp-block-button__link:focus-visible {\n  background-image: url('/wp-content/uploads/2026/12/Brushstroke-Editable-Color.png');\n  transform: translateY(-1px);\n}\n\n/* ==========================================================================\n   2. BOUTON SECONDAIRE (.btn-brushstroke-secondary)\n   ========================================================================== */\n.wp-block-button.btn-brushstroke-secondary .wp-block-button__link {\n  background: transparent url('/wp-content/uploads/2026/12/Brushstroke-Editable-Color.png') center / 100% 100% no-repeat;\n  color: var(--wp--preset--color--custom-color-3);\n  padding: 16px 36px;\n  border: 0;\n  border-radius: 0;\n  transition: transform 0.25s ease, background-image 0.25s ease;\n}\n\n.wp-block-button.btn-brushstroke-secondary .wp-block-button__link:hover,\n.wp-block-button.btn-brushstroke-secondary .wp-block-button__link:focus-visible {\n  background-image: url('/wp-content/uploads/2026/12/btn-brushstroke-primary@2x.png');\n  transform: translateY(-1px);\n}\n\n/* ==========================================================================\n   3. LIEN ÉDITORIAL ICHIMONJI (.link-ichimonji)\n   ========================================================================== */\n.wp-block-button.link-ichimonji .wp-block-button__link {\n  background: transparent url('/wp-content/uploads/2026/12/Sumi-e-Ichimonji-Stroke.png') left bottom / 100% 18px no-repeat;\n  color: var(--wp--preset--color--custom-color-3);\n  padding: 4px 12px 22px 0;\n  border: 0;\n  border-radius: 0;\n  transition: color 0.25s ease, background-image 0.25s ease;\n}\n\n.wp-block-button.link-ichimonji .wp-block-button__link:hover,\n.wp-block-button.link-ichimonji .wp-block-button__link:focus-visible {\n  background-image: url('/wp-content/uploads/2026/12/link-ichimonji-hover.svg');\n  color: var(--wp--preset--color--fuchsia-profond);\n}\n\n/* ==========================================================================\n   4. LIVRE OUVERT (.livre-ouvert)\n   ========================================================================== */\n.wp-block-columns.livre-ouvert {\n  background-color: #ffffff;\n  gap: 0;\n  border: 1px solid #e2d7dc;\n  border-radius: 2px;\n  box-shadow:\n    -4px 0 0 #ffffff, -5px 0 0 #dfd4d9, -8px 0 0 #faf6f8, -9px 0 0 #d6c9cf,\n     4px 0 0 #ffffff,  5px 0 0 #dfd4d9,  8px 0 0 #faf6f8,  9px 0 0 #d6c9cf,\n     0 3px 0 #ffffff,  0 4px 0 #dfd4d9,  0 7px 0 #faf6f8,  0 8px 0 #d6c9cf;\n}\n\n.wp-block-columns.livre-ouvert > .wp-block-column {\n  padding: clamp(2rem, 5vw, 4.5rem);\n}\n\n@media (min-width: 782px) {\n  .wp-block-columns.livre-ouvert > .wp-block-column:first-child {\n    background-image: linear-gradient(to left, rgba(32, 43, 53, 0.11) 0%, rgba(32, 43, 53, 0.03) 6%, transparent 18%);\n    border-right: 1px solid rgba(32, 43, 53, 0.1);\n  }\n\n  .wp-block-columns.livre-ouvert > .wp-block-column:last-child {\n    background-image: linear-gradient(to right, rgba(32, 43, 53, 0.09) 0%, rgba(32, 43, 53, 0.02) 6%, transparent 18%);\n  }\n}\n\n/* ==========================================================================\n   5. PAGE CONTACT — Washi Split Responsive & Bouton Copier\n   ========================================================================== */\n.contact-washi-split {\n  background: linear-gradient(180deg, #f4ede7 0%, #f4ede7 38%, #fdf3f7 52%, #fdf3f7 100%);\n}\n\n@media (min-width: 782px) {\n  .contact-washi-split {\n    background: linear-gradient(90deg, #f4ede7 0%, #f4ede7 42%, #fdf3f7 52%, #fdf3f7 100%);\n  }\n}\n\n.btn-copier-mail {\n  background: transparent;\n  border: 1px solid rgba(168, 23, 98, 0.35);\n  color: var(--wp--preset--color--custom-color-2);\n  font-family: var(--wp--preset--font-family--zen-kaku-gothic-new);\n  font-size: 0.875rem;\n  padding: 6px 14px;\n  border-radius: 2px;\n  cursor: pointer;\n  transition: background 0.2s ease, color 0.2s ease;\n}\n\n.btn-copier-mail:hover,\n.btn-copier-mail:focus-visible {\n  background: var(--wp--preset--color--custom-color-2);\n  color: #ffffff;\n}",
 		"elements": {
+			"heading": {
+				"color": {
+					"text": "var(--wp--preset--color--custom-color-2)"
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--shippori-mincho)"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--xxxl)",
+					"fontWeight": "500",
+					"lineHeight": "1.12",
+					"letterSpacing": "-0.015em"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--xxl)",
+					"fontWeight": "600",
+					"lineHeight": "1.2",
+					"letterSpacing": "-0.01em"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--xl)",
+					"fontWeight": "600",
+					"lineHeight": "1.35"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--lg)",
+					"fontWeight": "600",
+					"lineHeight": "1.35"
+				}
+			},
 			"button": {
 				"color": {
 					"text": "var(--wp--preset--color--custom-color-3)"
@@ -341,68 +361,14 @@
 					"lineHeight": "1.5"
 				}
 			},
-			"h1": {
-				"color": {
-					"text": "var(--wp--preset--color--custom-color-2)"
-				},
-				"typography": {
-					"fontSize": "var(--wp--preset--font-size--xxxl)",
-					"fontWeight": "500",
-					"letterSpacing": "-0.015em",
-					"lineHeight": "1.12"
-				}
-			},
-			"h2": {
-				"typography": {
-					"fontSize": "var(--wp--preset--font-size--xxl)",
-					"fontWeight": "600",
-					"letterSpacing": "-0.01em",
-					"lineHeight": "1.2"
-				}
-			},
-			"h3": {
-				"typography": {
-					"fontSize": "var(--wp--preset--font-size--xl)",
-					"fontWeight": "600",
-					"lineHeight": "1.35"
-				}
-			},
-			"h4": {
-				"color": {
-					"text": "var(--wp--preset--color--custom-color-2)"
-				},
-				"typography": {
-					"fontSize": "var(--wp--preset--font-size--lg)",
-					"fontWeight": "600",
-					"lineHeight": "1.35"
-				}
-			},
-			"h5": {
-				"color": {
-					"text": "var(--wp--preset--color--custom-color-2)"
-				}
-			},
-			"h6": {
-				"color": {
-					"text": "var(--wp--preset--color--custom-color-2)"
-				}
-			},
-			"heading": {
-				"color": {
-					"text": "var(--wp--preset--color--custom-color-2)"
-				},
-				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--shippori-mincho)"
-				}
-			},
 			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--custom-color-3)"
+				},
 				":hover": {
 					"color": {
 						"text": "var(--wp--preset--color--fuchsia-profond)"
 					}
-				},
-				"color": {
-					"text": "var(--wp--preset--color--custom-color-3)"
 				}
 			}
 		},
