@@ -885,3 +885,28 @@ body:not(.editor-styles-wrapper) .wp-block-columns.tanzaku-grid a::after {
         gap: 12px;
     }
 }
+/* Collage éditorial Section 02 (Reliure japonaise) : 2e photo Washi superposée sur desktop */
+.reliure-collage img {
+    width: 100%;
+    height: auto;
+}
+
+@media (min-width: 782px) {
+    .reliure-collage .wp-block-image:nth-of-type(1) {
+        width: 82%;
+        margin: 0;
+    }
+
+    .reliure-collage .wp-block-image:nth-of-type(2) {
+        position: relative;
+        z-index: 2;
+        width: 44%;
+        margin: -135px 0 0 auto;
+        filter: drop-shadow(0 10px 22px rgba(32, 43, 53, 0.14));
+    }
+        .reliure-collage > p {
+        width: 52%;
+        margin-top: -95px;
+        min-height: 95px;
+    }
+}
