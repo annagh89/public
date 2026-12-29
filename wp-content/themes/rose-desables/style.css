@@ -754,3 +754,53 @@ body {
     outline: 2px solid #A81762;
     outline-offset: 4px;
 }
+/* Barre de filtres thématiques (.haikus-filtres) harmonisée avec la charte Rose DeSables */
+.haikus-filtres {
+    margin-top: 16px;
+    margin-bottom: 8px;
+    align-items: center;
+}
+
+.haikus-filtres > p {
+    margin: 0;
+}
+
+.haikus-filtres .wp-block-tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin: 0;
+}
+
+.haikus-filtres a,
+.haikus-filtres .wp-block-tag-cloud a {
+    display: inline-block;
+    margin: 0;
+    padding-bottom: 4px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: #634B57;
+    text-decoration: none;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.haikus-filtres a:hover,
+.haikus-filtres .wp-block-tag-cloud a:hover {
+    color: #A81762;
+    border-bottom-color: rgba(168, 23, 98, 0.45);
+}
+
+/* Met en évidence « Tout voir » sur la page principale Mes haïkus */
+body.single-creation .haikus-filtres > p:first-child a {
+    color: #A81762;
+    font-weight: 500;
+    border-bottom-color: #A81762;
+}
+
+.haikus-filtres a:focus-visible {
+    outline: 2px solid #A81762;
+    outline-offset: 4px;
+}
