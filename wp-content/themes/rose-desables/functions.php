@@ -118,3 +118,21 @@ add_action( 'init', function () {
         'label'        => 'Source de publication',
     ) );
 } );
+/**
+ * Met en évidence le thème de haïku actif dans le bloc Nuage d'étiquettes (UX + RGAA).
+ */
+add_filter( 'wp_generate_tag_cloud_data', function ( $tags_data ) {
+    if ( ! is_tax( 'theme-haiku' ) ) {
+        return $tags_data;
+    }
+
+    $current_id = get_queried_object_id();
+    foreach ( $tags_data as $key => $tag ) {
+        if ( (int) $tag['id'] === (int) $current_id ) {
+            $tags_data[ $key ]['class']     .= ' is-active-theme';
+            $tags_data[ $key ]['aria_label'] = $tag['name'] . ' (thème actif)';
+        }
+    }
+
+    return $tags_data;
+} );
