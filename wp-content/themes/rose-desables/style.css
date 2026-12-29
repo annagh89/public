@@ -80,74 +80,105 @@ body {
    3. PAGE ACCUEIL : HERO BANNIÈRE & BRUME KASUMI
    ========================================================================== */
 
-/* Version mobile : image placée au-dessus du texte sur fond uni lisible */
+/* Base commune Hero (portrait détouré + contenu superposé) */
+.hero-accueil .wp-block-cover__inner-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 100%;
+}
+
+.hero-accueil .hero-sabrina img {
+    display: block;
+}
+
+/* Mobile : portrait visuellement au-dessus, H1 conservé en premier dans le DOM (SEO/RGAA) */
 @media (max-width: 768px) {
     .hero-accueil {
-        display: flex !important;
-        flex-direction: column !important;
         padding: 0 !important;
         min-height: auto !important;
-        background-color: #f4efe9 !important;
     }
 
     .hero-accueil .wp-block-cover__image-background {
-        position: relative !important;
-        height: 280px !important;
-        width: 100% !important;
-        object-fit: cover !important;
-        object-position: 80% top !important;
+        object-position: left top;
     }
 
     .hero-accueil .wp-block-cover__background {
-        display: none !important;
+        background: linear-gradient(180deg, rgba(244, 239, 233, 0.05), rgba(244, 239, 233, 0.72) 48%, rgba(244, 239, 233, 0.92)) !important;
+        opacity: 1 !important;
     }
 
     .hero-accueil .wp-block-cover__inner-container {
-        padding: 32px 20px !important;
+        flex-direction: column;
+        padding: 16px 20px 84px !important;
+    }
+
+    .hero-accueil .hero-sabrina {
+        order: -1;
+        width: min(72vw, 290px);
+        margin: 0 auto 20px;
+    }
+
+    .hero-accueil .hero-sabrina img {
+        width: 100%;
+        height: auto;
+        mask-image: linear-gradient(to bottom, #000 84%, transparent);
     }
 }
 
-/* Version ordinateur : effet parallaxe en CSS pur sans JavaScript (balise <img> conservée pour le SEO) */
+/* Ordinateur : parallaxe CSS pure + portrait ancré en bas à droite */
 @media (min-width: 769px) {
-    .wp-block-cover.hero-accueil {
-        position: relative;
+    .hero-accueil {
         min-height: calc(100svh - 80px);
+        padding-bottom: 0 !important;
         clip-path: inset(0);
+    }
+
+    .hero-accueil :is(.wp-block-cover__image-background, .wp-block-cover__background) {
+        position: fixed;
+        inset: 0 0 auto;
+        height: 100svh;
         z-index: 0;
     }
 
-    /* Image fixe cadrée dans la bannière */
-    .wp-block-cover.hero-accueil .wp-block-cover__image-background {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100svh;
-        object-fit: cover;
-        z-index: 0;
-    }
-
-    /* Voile de couleur suivant l'image pour préserver le contraste du texte */
-    .wp-block-cover.hero-accueil .wp-block-cover__background {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100svh;
+    .hero-accueil .wp-block-cover__background {
         z-index: 1;
     }
 
-    /* Contenu textuel défilant normalement au-dessus de l'image */
-    .wp-block-cover.hero-accueil .wp-block-cover__inner-container {
+    body.admin-bar .hero-accueil :is(.wp-block-cover__image-background, .wp-block-cover__background) {
+        top: 32px;
+        height: calc(100svh - 32px);
+    }
+
+    .hero-accueil .wp-block-cover__inner-container {
+        min-height: calc(100svh - 80px);
+        align-items: center;
+    }
+
+    .hero-accueil .wp-block-cover__inner-container > :not(.hero-sabrina) {
         position: relative;
+        z-index: 3;
+        width: 100%;
+    }
+
+    .hero-accueil .hero-sabrina {
+        position: absolute;
+        right: clamp(1rem, 4vw, 5rem);
+        bottom: 0;
+        margin: 0;
         z-index: 2;
     }
 
-    /* Décalage propre sous la barre d'administration WordPress */
-    body.admin-bar .wp-block-cover.hero-accueil .wp-block-cover__image-background,
-    body.admin-bar .wp-block-cover.hero-accueil .wp-block-cover__background {
-        top: 32px;
-        height: calc(100svh - 32px);
+    body:not(.editor-styles-wrapper) .hero-accueil .hero-sabrina {
+        pointer-events: none;
+    }
+
+    .hero-accueil .hero-sabrina img {
+        width: auto;
+        height: clamp(420px, 82svh, 760px);
+        max-width: 42vw;
+        object-fit: contain;
+        object-position: right bottom;
     }
 }
 
@@ -915,83 +946,27 @@ body:not(.editor-styles-wrapper) .wp-block-columns.tanzaku-grid a::after {
    13. PAGE ACCUEIL : ILLUSTRATION SUMI-E KUKAÏ & HAÏKU (.accueil-sumie)
    ========================================================================== */
 
-/* Conteneur relatif qui empêche tout débordement de l'illustration décorative */
 .wp-block-group.accueil-sumie {
     position: relative;
     overflow: hidden;
 }
 
-/* Maintient tous les textes et boutons lisibles au-dessus de l'illustration */
 .wp-block-group.accueil-sumie > * {
     position: relative;
     z-index: 2;
 }
 
-/* Mobile (<= 781px) : aucune image chargée (éco-conception & lisibilité RGAA) */
-
-/* Tablette (782px - 1024px) : illustration discrète ancrée sur le bord gauche */
+/* Décorative à partir de 782px uniquement (non chargée sur mobile) */
 @media (min-width: 782px) {
     .wp-block-group.accueil-sumie::before {
         content: "";
         position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 260px;
-        background: url('/wp-content/uploads/2026/12/grande.webp') left top / auto 100% no-repeat;
-        opacity: 0.45;
+        inset: 0 auto 0 0;
+        width: clamp(320px, 40vw, 580px);
+        background: url('/wp-content/uploads/2026/12/grande.webp') left bottom / auto 100% no-repeat;
+        opacity: 0.88;
         mix-blend-mode: multiply;
         pointer-events: none;
         z-index: 1;
-    }
-}
-
-/* Ordinateur (>= 1025px) : illustration pleine hauteur collée à gauche */
-@media (min-width: 1025px) {
-    .wp-block-group.accueil-sumie::before {
-        width: clamp(340px, 38vw, 560px);
-        opacity: 0.88;
-    }
-}
-/* ==========================================================================
-   13. PAGE ACCUEIL : ILLUSTRATION SUMI-E KUKAÏ & HAÏKU (.accueil-sumie)
-   ========================================================================== */
-
-/* Conteneur relatif qui empêche tout débordement de l'illustration décorative */
-.wp-block-group.accueil-sumie {
-    position: relative;
-    overflow: hidden;
-}
-
-/* Maintient tous les textes et boutons lisibles au-dessus de l'illustration */
-.wp-block-group.accueil-sumie > * {
-    position: relative;
-    z-index: 2;
-}
-
-/* Mobile (<= 781px) : aucune image chargée (éco-conception & lisibilité RGAA) */
-
-/* Tablette (782px - 1024px) : illustration discrète ancrée sur le bord gauche */
-@media (min-width: 782px) {
-    .wp-block-group.accueil-sumie::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 260px;
-        background: url('/wp-content/uploads/2026/12/grande.webp') left top / auto 100% no-repeat;
-        opacity: 0.45;
-        mix-blend-mode: multiply;
-        pointer-events: none;
-        z-index: 1;
-    }
-}
-
-/* Ordinateur (>= 1025px) : illustration pleine hauteur collée à gauche */
-@media (min-width: 1025px) {
-    .wp-block-group.accueil-sumie::before {
-        width: clamp(340px, 38vw, 560px);
-        opacity: 0.88;
     }
 }
