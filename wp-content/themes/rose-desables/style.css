@@ -910,3 +910,88 @@ body:not(.editor-styles-wrapper) .wp-block-columns.tanzaku-grid a::after {
         min-height: 95px;
     }
 }
+
+/* ==========================================================================
+   13. PAGE ACCUEIL : ILLUSTRATION SUMI-E KUKAÏ & HAÏKU (.accueil-sumie)
+   ========================================================================== */
+
+/* Conteneur relatif qui empêche tout débordement de l'illustration décorative */
+.wp-block-group.accueil-sumie {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Maintient tous les textes et boutons lisibles au-dessus de l'illustration */
+.wp-block-group.accueil-sumie > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Mobile (<= 781px) : aucune image chargée (éco-conception & lisibilité RGAA) */
+
+/* Tablette (782px - 1024px) : illustration discrète ancrée sur le bord gauche */
+@media (min-width: 782px) {
+    .wp-block-group.accueil-sumie::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 260px;
+        background: url('/wp-content/uploads/2026/12/grande.webp') left top / auto 100% no-repeat;
+        opacity: 0.45;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        z-index: 1;
+    }
+}
+
+/* Ordinateur (>= 1025px) : illustration pleine hauteur collée à gauche */
+@media (min-width: 1025px) {
+    .wp-block-group.accueil-sumie::before {
+        width: clamp(340px, 38vw, 560px);
+        opacity: 0.88;
+    }
+}
+/* ==========================================================================
+   13. PAGE ACCUEIL : ILLUSTRATION SUMI-E KUKAÏ & HAÏKU (.accueil-sumie)
+   ========================================================================== */
+
+/* Conteneur relatif qui empêche tout débordement de l'illustration décorative */
+.wp-block-group.accueil-sumie {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Maintient tous les textes et boutons lisibles au-dessus de l'illustration */
+.wp-block-group.accueil-sumie > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Mobile (<= 781px) : aucune image chargée (éco-conception & lisibilité RGAA) */
+
+/* Tablette (782px - 1024px) : illustration discrète ancrée sur le bord gauche */
+@media (min-width: 782px) {
+    .wp-block-group.accueil-sumie::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 260px;
+        background: url('/wp-content/uploads/2026/12/grande.webp') left top / auto 100% no-repeat;
+        opacity: 0.45;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        z-index: 1;
+    }
+}
+
+/* Ordinateur (>= 1025px) : illustration pleine hauteur collée à gauche */
+@media (min-width: 1025px) {
+    .wp-block-group.accueil-sumie::before {
+        width: clamp(340px, 38vw, 560px);
+        opacity: 0.88;
+    }
+}
